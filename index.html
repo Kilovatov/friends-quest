@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends Big House Quest</title>
+    <style>
+        body {
+            background-color: #6A5ACD; /* Фиолетовый Моники */
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 35px;
+            border-radius: 20px;
+            border: 4px solid #FFA500; /* Оранжевый Центральной Кофейни */
+            box-shadow: 0 0 25px rgba(0,0,0,0.7);
+        }
+        
+        /* Стилизация фирменного текстового логотипа */
+        .friends-logo {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .dot-red { color: #FF3B30; font-size: 0.9em; position: relative; bottom: 5px; }
+        .dot-blue { color: #007AFF; font-size: 0.9em; position: relative; bottom: 5px; }
+        .dot-yellow { color: #FFCC00; font-size: 0.9em; position: relative; bottom: 5px; }
+        
+        p {
+            font-size: 1.25em;
+            line-height: 1.6;
+            font-weight: normal;
+        }
+        .quote {
+            font-style: italic;
+            color: #FFD700;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        input[type="text"] {
+            padding: 14px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            border: 2px solid #FFA500;
+            width: 85%;
+            margin-top: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: #fff;
+            color: #000;
+            font-weight: bold;
+        }
+        button {
+            background-color: #FFA500;
+            color: black;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.2s;
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+        button:hover {
+            background-color: #FF8C00;
+            transform: scale(1.05);
+        }
+        .error {
+            color: #FF4500;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+        .step { display: none; }
+        .active { display: block; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Фирменный логотип без использования внешних картинок -->
+    <div class="friends-logo">
+        F<span class="dot-red">•</span>R<span class="dot-blue">•</span>I<span class="dot-yellow">•</span>E<span class="dot-red">•</span>N<span class="dot-blue">•</span>D<span class="dot-yellow">•</span>S
+    </div>
+
+    <!-- ШАГ 1: НАВОДКА НА КУХНЮ -->
+    <div id="step1" class="step active">
+        <p>Добро пожаловать в специальный праздничный эпизод! <br><strong>«Тот, где все бегают по дому»</strong>.</p>
+        <p>Моника Геллер сошла бы с ума, если бы узнала, что первая подсказка лежит там, где постоянно дежурит голодный Джоуи. Беги в это место и найди подсказку!</p>
+        <input type="text" id="ans1" placeholder="Ответ из первой карточки">
+        <button onclick="checkStep1()">Проверить ответ</button>
+        <div id="error1" class="error">Хм... Росс сказал, что это вкусно (ведь там есть мясо), но ответ неверный. Подумай еще!</div>
+    </div>
+
+    <!-- ШАГ 2: НАВОДКА НА ВАННУЮ -->
+    <div id="step2" class="step">
+        <p>Отлично! С кулинарией Рэйчел разобрались.</p>
+        <p>Твоя следующая цель — место, где Чендлер Бинг обожает проводить время с резиновой уточкой.</p>
+        <input type="text" id="ans2" placeholder="Ответ из второй карточки">
+        <button onclick="checkStep2()">Отправить ответ</button>
+        <div id="error2" class="error">Не-а! Присыпка была уже потом. Что Росс нанес самым первым на свои кожаные штаны?</div>
+    </div>
+
+    <!-- ШАГ 3: НАВОДКА НА ДИВАН -->
+    <div id="step3" class="step">
+        <p>Да, паста из присыпки и лосьона — это незабываемо! Двигаемся дальше.</p>
+        <p>Следующая подсказка ждет тебя там, где Чендлер и Джоуи проводили 90% своего свободного времени, наслаждаясь «Спасателями Малибу». Ищи подсказку в его складках!</p>
+        <input type="text" id="ans3" placeholder="Ответ из третьей карточки">
+        <button onclick="checkStep3()">Отправить ответ</button>
+        <div id="error3" class="error">«Такой работы не существует!» — кричит тебе Моника. Вспомни именно то выдуманное слово!</div>
+    </div>
+
+    <!-- ШАГ 4: НАВОДКА НА ВЕШАЛКУ -->
+    <div id="step4" class="step">
+        <p>Да! Transponster! Квартира ваша.</p>
+        <p>Новая цель: место у самого входа в квартиру, где всегда висит легендарный кожаный пиджак Росса, пальто Фиби и куртки всех гостей Центральной Кофейни.</p>
+        <input type="text" id="ans4" placeholder="Ответ из четвертой карточки">
+        <button onclick="checkStep4()">Проверить упражнение</button>
+        <div id="error4" class="error">Визуально эту сцену помнят все, но как называется это фитнес-упражнение на ноги? Проверь карточку!</div>
+    </div>
+
+    <!-- ШАГ 5: НАВОДКА НА САРАЙ -->
+    <div id="step5" class="step">
+        <p>Точно, выпады!</p>
+        <p>Пора выйти на свежий воздух. Помнишь тайный зеленый чулан Моники, который она запирала на замок, потому что там хранился весь её секретный хлам? У нас на участке есть аналог.</p>
+        <input type="text" id="ans5" placeholder="Ответ из пятой карточки">
+        <button onclick="checkStep5()">Проверить карате-навык</button>
+        <div id="error5" class="error">Это состояние абсолютной готовности! Не путай с роллами. Как Росс его называл?</div>
+    </div>
+
+    <!-- ШАГ 6: НАВОДКА НА ПИАНИНО -->
+    <div id="step6" class="step">
+        <p>О да, УНАГИ!</p>
+        <p>Возвращайся в дом. Тебе нужно найти самый интеллигентный предмет в интерьере, на котором Росс Геллер мог бы попытаться сыграть свои безумные шедевры.</p>
+        <input type="text" id="ans6" placeholder="Ответ из шестой карточки">
+        <button onclick="checkStep6()">Оценить шедевр</button>
+        <div id="error6" class="error">Какой именно летающий транспорт изображал Росс своим синтезатором? Вспомни этот звук!</div>
+    </div>
+
+    <!-- ШАГ 7: ФИНАЛ (НАВОДКА НА ХОЛОДИЛЬНИК) -->
+    <div id="step7" class="step">
+        <h2>🎉 ВЕРТОЛЕТ! ПРАВИЛЬНО! 🎉</h2>
+        <p>Фиби Буфэ официально признает твой потрясающий сериальный вкус!</p>
+        <p>Пришло время забрать подарок. Он спрятан в самом охраняемом месте во Вселенной. Джоуи Триббиани готов стоять у его дверей с вилкой в руках круглые сутки, ведь там хранится ЕДА! Ты знаешь, куда бежать. Помни главное правило...</p>
+        <p class="quote">ДЖОУИ НЕ ДЕЛИТСЯ ЕДОЙ!</p>
+        <p style="font-size: 3.5em; margin-top: 10px;">☕🛋️🍕🛍️</p>
+    </div>
+</div>
+
+<script>
+    function nextStep(current) {
+        document.getElementById('step' + current).classList.remove('active');
+        document.getElementById('step' + (current + 1)).classList.add('active');
+    }
+
+    function showError(current, show) {
+        document.getElementById('error' + current).style.display = show ? 'block' : 'none';
+    }
+
+    function checkStep1() {
+        var ans = document.getElementById('ans1').value.trim().toUpperCase();
+        if (ans.includes('ГОРОХ') || ans.includes('ГОРОШ')) {
+            showError(1, false); nextStep(1);
+        } else { showError(1, true); }
+    }
+
+    function checkStep2() {
+        var ans = document.getElementById('ans2').value.trim().toUpperCase();
+        if (ans.includes('ЛОСЬОН') || ans.includes('ЛОСЬЕН') || ans.includes('КРЕМ')) {
+            showError(2, false); nextStep(2);
+        } else { showError(2, true); }
+    }
+
+    function checkStep3() {
+        var ans = document.getElementById('ans3').value.trim().toUpperCase();
+        if (ans.includes('ТРАНСП') || ans.includes('TRANSP')) {
+            showError(3, false); nextStep(3);
+        } else { showError(3, true); }
+    }
+
+    function checkStep4() {
+        var ans = document.getElementById('ans4').value.trim().toUpperCase();
+        if (ans.includes('ВЫПАД')) {
+            showError(4, false); nextStep(4);
+        } else { showError(4, true); }
+    }
+
+    function checkStep5() {
+        var ans = document.getElementById('ans5').value.trim().toUpperCase();
+        if (ans.includes('УНАГИ') || ans.includes('UNAGI')) {
+            showError(5, false); nextStep(5);
+        } else { showError(5, true); }
+    }
+
+    function checkStep6() {
+        var ans = document.getElementById('ans6').value.trim().toUpperCase();
+        if (ans.includes('ВЕРТОЛЕТ') || ans.includes('ВЕРТОЛЁТ')) {
+            showError(6, false); nextStep(6);
+        } else { showError(6, true); }
+    }
+</script>
+
+</body>
+</html>
